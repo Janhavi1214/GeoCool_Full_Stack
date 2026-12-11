@@ -1,0 +1,8 @@
+flask>=3.0
+numpy>=1.26
+pandas>=2.0
+networkx>=3.2
+scikit-learn>=1.4
+joblib>=1.3
+osmnx>=2.0        # downloads the Nagpur road network once (needs internet, takes several minutes)
+# shap>=0.45      # optional: only if you enable SHAP explanations (GEOCOOL_SHAP=1)

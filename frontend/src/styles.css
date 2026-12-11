@@ -1,0 +1,84 @@
+:root { --ink: #14302b; --muted: #5b6b67; --line: #d5dfdb; --bg: #eef3f1; --card: #fff; --leaf: #2f9e5b; --heat: #e4572e; --amber: #f0b429; }
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: 'Instrument Sans', system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+:focus-visible { outline: 3px solid #1d6fd1; outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: 390px 1fr; height: 100dvh; }
+.panel { background: var(--card); border-right: 1px solid var(--line); overflow-y: auto; }
+.map { position: relative; min-height: 0; }
+.map .leaflet-container { height: 100%; width: 100%; cursor: crosshair; }
+
+header { padding: 20px 20px 12px; }
+h1 { font-size: 22px; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 16px; margin: 0 0 12px; }
+h3 { font-size: 14px; margin: 16px 0 6px; }
+.sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.badge { margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: #fff3d6; color: #7a5600; font-size: 12px; font-weight: 600; }
+
+.tabs { display: flex; border-bottom: 1px solid var(--line); padding: 0 20px; gap: 18px; }
+.tabs button { background: none; border: 0; padding: 10px 0; font: inherit; font-weight: 500; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; }
+.tabs button[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--leaf); font-weight: 600; }
+
+.body { padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 14px; }
+.hint { margin: 0; color: var(--muted); font-size: 14px; }
+.error { margin: 12px 20px 0; padding: 10px 12px; background: #fdecea; color: #8a1f11; border-radius: 8px; font-size: 14px; }
+.note { padding: 8px 10px; background: #fff3d6; color: #7a5600; border-radius: 8px; font-size: 13px; }
+
+.points { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; margin: 0; font-size: 14px; align-items: center; }
+.points dt { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.points dd { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dot { width: 22px; height: 22px; border-radius: 50%; color: #fff; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; }
+.dot.a { background: var(--leaf); } .dot.b { background: var(--ink); }
+
+button.primary { font: inherit; font-weight: 600; padding: 12px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; }
+button.primary:disabled { background: #a9b7b2; cursor: not-allowed; }
+button.ghost { font: inherit; font-weight: 500; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; align-self: flex-start; }
+button.ghost:disabled { color: #a9b7b2; cursor: not-allowed; }
+
+.spin { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
+
+.result { border-top: 1px solid var(--line); padding-top: 16px; }
+.compare { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 16px; }
+.compare th, .compare td { text-align: left; padding: 6px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.compare th { font-weight: 500; color: var(--muted); }
+.compare td b { font-size: 18px; letter-spacing: -0.02em; }
+
+.meter { position: relative; height: 12px; border-radius: 99px; background: linear-gradient(90deg, var(--heat), var(--amber) 50%, var(--leaf)); margin-bottom: 26px; }
+.meter i { position: absolute; top: -4px; width: 4px; height: 20px; background: var(--ink); border: 2px solid #fff; border-radius: 3px; transform: translateX(-50%); }
+.meter span { position: absolute; top: 18px; font-size: 12px; color: var(--muted); }
+.meter span:first-of-type { left: 0; } .meter span:last-of-type { right: 0; }
+
+.tierbar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--line); }
+.tierbar i { display: block; }
+.legend { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; font-size: 13px; }
+.legend s { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+.explain { margin: 0; font-size: 14px; line-height: 1.55; max-width: 60ch; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-top: 12px; }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.item { width: 100%; text-align: left; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.item:hover { border-color: var(--leaf); }
+.item span { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.pin { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 13px; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+
+@media (max-width: 800px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: 55dvh 1fr; }
+  .map { order: -1; }
+  .panel { border-right: 0; border-top: 1px solid var(--line); }
+}
+
+/* inputs and trip panels */
+label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+input[type='number'] { font: inherit; font-weight: 400; width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0; }
+legend { font-size: 13px; font-weight: 600; padding: 0 6px; }
+.fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.tiles div { background: var(--bg); border-radius: 10px; padding: 10px; }
+.tiles b { display: block; font-size: 18px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.tiles span { font-size: 12px; color: var(--muted); }
+.aq { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
